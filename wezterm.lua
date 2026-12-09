@@ -34,10 +34,18 @@ config.skip_close_confirmation_for_processes_named = {
   "nvim.exe", "node.exe", "python.exe", "claude.exe", "git.exe",
 }
 
--- Tab titles show the folder the tab is in.
+-- Tab titles show the folder the tab is in. It is read from the Neovim pane, which reports it:
+-- for a pane that does not, WezTerm walks the process list at every redraw of the tab bar.
 wezterm.on("format-tab-title", function(tab)
-  local name = tab.active_pane.title
-  local cwd = tab.active_pane.current_working_dir
+  local source = tab.active_pane
+  for _, pane in ipairs(tab.panes) do
+    if pane.title == "nvim" then
+      source = pane
+      break
+    end
+  end
+  local name = source.title
+  local cwd = source.current_working_dir
   if cwd then
     local path = type(cwd) == "userdata" and cwd.file_path or tostring(cwd)
     name = path:gsub("[/\\]+$", ""):match("([^/\\]+)$") or name
