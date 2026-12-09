@@ -26,6 +26,8 @@ git clone https://github.com/EdwardGlockner/neovim-setup.git "$LOCALAPPDATA/nvim
 
 Start `nvim`. lazy.nvim installs the plugins, Mason installs pyright and Treesitter builds its parsers on the first start. `lazy-lock.json` pins the plugin versions; `:Lazy update` moves them.
 
+`wezterm.lua` is the matching [WezTerm](https://wezterm.org) config: copy it to `~/.wezterm.lua`, change the paths at the top and list your projects in `~/.wezterm-projects.lua`. It opens projects as tabs and reopens them, with their Claude panes, after a restart.
+
 ## Plugins
 
 | Plugin | Purpose |
@@ -86,6 +88,7 @@ Leader is space.
 
 ```text
 init.lua
+wezterm.lua       WezTerm config, copied to ~/.wezterm.lua
 lua/edward/
   init.lua
   remap.lua       keymaps that need no plugin
