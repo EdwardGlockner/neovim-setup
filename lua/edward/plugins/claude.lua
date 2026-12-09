@@ -39,6 +39,12 @@ if wez.available then
     return [[printf '\033]7;%s\033\\' ']] .. wez.cwd_url() .. [['; ]]
   end
 
+  -- Names the session after the folder, like the tab, so it can be told apart on the phone.
+  local function claude()
+    local name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t"):gsub("'", [['\'']])
+    return "claude --remote-control '" .. name .. "'"
+  end
+
   local function open(command, quiet)
     if alive() then
       wez.cli({ "activate-pane", "--pane-id", pane })
@@ -54,7 +60,7 @@ if wez.available then
     local shell = vim.o.shell:gsub('"', "")
     local out = wez.cli({
       "split-pane", "--right", "--percent", "45", "--cwd", vim.fn.getcwd(),
-      "--", shell, "-c", mark .. cwd_mark() .. "export " .. env .. "; " .. (command or "exec claude"),
+      "--", shell, "-c", mark .. cwd_mark() .. "export " .. env .. "; " .. (command or "exec " .. claude()),
     })
     pane = out and vim.trim(out) or nil
     if not pane and not quiet then
@@ -74,7 +80,7 @@ if wez.available then
     -- WezTerm can be slow to answer while every tab is starting, so this tries a few times.
     local function restore(tries)
       -- --continue fails in a folder without conversations.
-      open("claude --continue || exec claude", tries > 1)
+      open(claude() .. " --continue || exec " .. claude(), tries > 1)
       if pane then
         wez.cli({ "activate-pane-direction", "Left" })
       elseif tries > 1 then
