@@ -197,10 +197,15 @@ local function session_save()
 end
 
 -- Fires about once a second while the window is being redrawn.
+-- The snapshot runs on the GUI thread and asks Windows for the folder of every pane that has
+-- not reported one, so it is taken every few seconds only.
 wezterm.on("update-status", function()
-  if not wezterm.GLOBAL.session_paused then
-    session_save()
+  local state, now = wezterm.GLOBAL, os.time()
+  if state.session_paused or now < (state.session_checked or 0) + session_interval then
+    return
   end
+  state.session_checked = now
+  session_save()
 end)
 
 local function session_restore()

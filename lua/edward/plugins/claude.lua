@@ -34,6 +34,11 @@ if wez.available then
   -- .wezterm.lua recognises Claude panes by this user variable ("claude" in base64).
   local mark = [[printf '\033]1337;SetUserVar=role=Y2xhdWRl\007'; ]]
 
+  -- The pane reports its folder (OSC 7) so WezTerm does not look it up from the process list.
+  local function cwd_mark()
+    return [[printf '\033]7;%s\033\\' ']] .. wez.cwd_url() .. [['; ]]
+  end
+
   local function open(command, quiet)
     if alive() then
       wez.cli({ "activate-pane", "--pane-id", pane })
@@ -49,7 +54,7 @@ if wez.available then
     local shell = vim.o.shell:gsub('"', "")
     local out = wez.cli({
       "split-pane", "--right", "--percent", "45", "--cwd", vim.fn.getcwd(),
-      "--", shell, "-c", mark .. "export " .. env .. "; " .. (command or "exec claude"),
+      "--", shell, "-c", mark .. cwd_mark() .. "export " .. env .. "; " .. (command or "exec claude"),
     })
     pane = out and vim.trim(out) or nil
     if not pane and not quiet then
