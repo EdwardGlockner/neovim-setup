@@ -39,7 +39,9 @@ if wez.available then
       wez.cli({ "activate-pane", "--pane-id", pane })
       return
     end
-    local env = "ENABLE_IDE_INTEGRATION=true FORCE_CODE_TERMINAL=true"
+    -- Claude turns its full-screen mode, and the scroll keys with it, off for good after two
+    -- starts that were killed early, which closing the window can do. NO_FLICKER keeps it on.
+    local env = "ENABLE_IDE_INTEGRATION=true FORCE_CODE_TERMINAL=true CLAUDE_CODE_NO_FLICKER=1"
     local port = require("claudecode").state.port
     if port then
       env = env .. " CLAUDE_CODE_SSE_PORT=" .. port
