@@ -1,65 +1,87 @@
 # neovim-setup
 
-A lightweight personal Neovim configuration focused on fast navigation, LSP support, fuzzy finding, Git tooling, and a simple Lua-based setup.
+Personal Neovim config: fuzzy finding, LSP, Treesitter, Git, per-project sessions and Claude Code in a split. Works on Linux, macOS and Windows (where the shell is set to Git Bash).
 
-## Included
+## Requirements
 
-- `rose-pine` colorscheme
-- `telescope.nvim` for file and text search
-- `nvim-treesitter` for syntax highlighting
-- `harpoon` for quick file navigation
-- `vim-fugitive` for Git integration
-- `undotree` for undo history
-- `nvim-lint` for on-save linting
-- `lsp-zero`, `mason`, and `nvim-cmp` for LSP and completion
+- Neovim 0.12 or later
+- git
+- [ripgrep](https://github.com/BurntSushi/ripgrep) for text search
+- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) 0.26.1 or later and a C compiler, to build parsers
+- Node.js for pyright
+- [Claude Code](https://claude.com/claude-code) for the Claude keymaps
 
-## Structure
+On Windows:
 
-```text
-.
-├── init.lua
-├── lua/edward/
-│   ├── init.lua
-│   ├── packer.lua
-│   ├── remap.lua
-│   └── set.lua
-├── plugin/
-│   ├── diagnostics.lua
-│   └── lsp.lua
-└── after/plugin/
-    ├── fugitive.lua
-    ├── harpoon.lua
-    ├── lint.lua
-    ├── telescope.lua
-    ├── treesitter.lua
-    └── undotree.lua
+```bash
+winget install Neovim.Neovim BurntSushi.ripgrep.MSVC tree-sitter.tree-sitter-cli BrechtSanders.WinLibs.POSIX.UCRT
 ```
 
 ## Install
 
-Clone this repository into your Neovim config directory.
-
-Linux / macOS:
-
 ```bash
-git clone https://github.com/EdwardGlockner/neovim-setup.git ~/.config/nvim
+git clone https://github.com/EdwardGlockner/neovim-setup.git ~/.config/nvim              # Linux, macOS
+git clone https://github.com/EdwardGlockner/neovim-setup.git "$LOCALAPPDATA/nvim"        # Windows, Git Bash
 ```
 
-Windows:
+Start `nvim`. lazy.nvim installs the plugins, Mason installs pyright and Treesitter builds its parsers on the first start. `lazy-lock.json` pins the plugin versions; `:Lazy update` moves them.
 
-```powershell
-git clone https://github.com/EdwardGlockner/neovim-setup.git $env:LOCALAPPDATA\\nvim
+## Plugins
+
+| Plugin | Purpose |
+|---|---|
+| lazy.nvim | plugin manager |
+| rose-pine | colorscheme |
+| telescope.nvim | file and text search |
+| harpoon (harpoon2) | jump between a few marked files |
+| nvim-treesitter (main) | parsers for syntax highlighting |
+| mason, mason-lspconfig, nvim-lspconfig | language servers |
+| nvim-cmp, LuaSnip | completion and snippets |
+| nvim-lint | ruff on save, when ruff is installed |
+| vim-fugitive | Git |
+| undotree | undo history |
+| focus.nvim | split resizing |
+| auto-session | one saved session per directory |
+| claudecode.nvim | Claude Code terminal, selection sharing and diff review |
+
+## Keymaps
+
+Leader is space.
+
+| Keys | Action |
+|---|---|
+| `<leader>pv` | file explorer |
+| `<leader>pf` / `<C-p>` | find files / Git files |
+| `<leader>ps` / `<leader>pg` | grep for a string / live grep |
+| `<leader>pp` | pick a saved session (project) |
+| `<leader>a`, `<C-e>` | harpoon: add file, menu |
+| `<C-h>` `<C-t>` `<C-n>` `<C-s>` | harpoon files 1 to 4 |
+| `<leader>gs` | Git status |
+| `<leader>u` | undotree |
+| `<leader>v` / `<leader>h` | vertical / horizontal split |
+| `<leader>t` `<leader>e` `<leader>m` | focus: toggle, equalise, maximise |
+| `K` `gd` `gD` `gi` `go` `gr` `gs` | LSP hover, definition, declaration, implementation, type, references, signature |
+| `<F2>` / `<F4>` / `<leader>f` | rename / code action / format |
+| `gl`, `<leader>do` | diagnostic under the cursor |
+| `<leader>d[` / `<leader>d]` | previous / next diagnostic |
+| `<leader>dd` | all diagnostics |
+| `<leader>cc` / `<leader>cf` | toggle / focus Claude |
+| `<leader>cr` | resume a Claude conversation |
+| `<leader>cb` | add the current file to Claude's context |
+| `<leader>cs` (visual) | send the selection to Claude |
+| `<leader>ca` / `<leader>cd` | accept / reject Claude's diff |
+| `<leader>y`, `<leader>Y` | yank to the system clipboard |
+| `<leader>s` | replace the word under the cursor |
+
+## Layout
+
+```text
+init.lua
+lua/edward/
+  init.lua
+  remap.lua       keymaps that need no plugin
+  set.lua         options
+  shell.lua       Git Bash as the shell on Windows
+  lazy.lua        plugin manager bootstrap
+  plugins/        one file per plugin group
 ```
-
-Open Neovim once to let `packer.nvim` bootstrap automatically.
-
-## Post Install
-
-Run `:PackerSync` if plugins are not installed automatically.
-
-Run `:Mason` to install the language servers and tools you want to use.
-
-## Notes
-
-- Undo files are stored in Neovim's standard state directory.
-- The config is written for personal use, so keymaps and plugins are intentionally opinionated.
