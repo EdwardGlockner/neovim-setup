@@ -39,6 +39,11 @@ Start `nvim`. lazy.nvim installs the plugins, Mason installs pyright and Treesit
 | nvim-cmp, LuaSnip | completion and snippets |
 | nvim-lint | ruff on save, when ruff is installed |
 | vim-fugitive | Git |
+| gitsigns.nvim | changed lines in the gutter, hunk staging |
+| diffview.nvim | side-by-side diff of all changed files |
+| oil.nvim | file explorer as an editable buffer |
+| conform.nvim | format on save with the formatters that are installed |
+| which-key.nvim | popup of the available keymaps |
 | undotree | undo history |
 | focus.nvim | split resizing |
 | auto-session | one saved session per directory |
@@ -50,13 +55,17 @@ Leader is space.
 
 | Keys | Action |
 |---|---|
-| `<leader>pv` | file explorer |
+| `<leader>pv`, `-` | file explorer (oil) |
 | `<leader>pf` / `<C-p>` | find files / Git files |
 | `<leader>ps` / `<leader>pg` | grep for a string / live grep |
 | `<leader>pp` | pick a saved session (project) |
 | `<leader>a`, `<C-e>` | harpoon: add file, menu |
 | `<C-h>` `<C-t>` `<C-n>` `<C-s>` | harpoon files 1 to 4 |
 | `<leader>gs` | Git status |
+| `]c` / `[c` | next / previous changed hunk |
+| `<leader>gp` `<leader>ga` `<leader>gr` `<leader>gb` | hunk: preview, stage, reset; blame line |
+| `<leader>gd` / `<leader>gq` | open / close the diff view |
+| `<leader>gl` | history of the current file |
 | `<leader>u` | undotree |
 | `<leader>v` / `<leader>h` | vertical / horizontal split |
 | `<leader>t` `<leader>e` `<leader>m` | focus: toggle, equalise, maximise |

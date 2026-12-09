@@ -13,6 +13,17 @@ return {
     "nvim-telescope/telescope.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
+      require("telescope").setup({
+        defaults = {
+          mappings = {
+            i = {
+              ["<Tab>"] = "move_selection_next",
+              ["<S-Tab>"] = "move_selection_previous",
+            },
+          },
+        },
+      })
+
       local builtin = require("telescope.builtin")
       vim.keymap.set("n", "<leader>pf", builtin.find_files)
       vim.keymap.set("n", "<C-p>", builtin.git_files)
@@ -42,13 +53,6 @@ return {
   },
 
   {
-    "tpope/vim-fugitive",
-    config = function()
-      vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
-    end,
-  },
-
-  {
     "mbbill/undotree",
     config = function()
       vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
@@ -56,4 +60,16 @@ return {
   },
 
   { "nvim-focus/focus.nvim", opts = {} },
+
+  {
+    "stevearc/oil.nvim",
+    lazy = false,
+    opts = {},
+    keys = {
+      { "<leader>pv", "<cmd>Oil<cr>" },
+      { "-", "<cmd>Oil<cr>" },
+    },
+  },
+
+  { "folke/which-key.nvim", event = "VeryLazy", opts = {} },
 }
